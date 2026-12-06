@@ -1128,8 +1128,8 @@ The fields are:
     See [FFMS_SampleFormat][SampleFormat].
  - `int SampleRate` - The audio samplerate, in samples per second.
  - `int BitsPerSample` - The number of bits per audio sample.
-   Note that this signifies the number of bits actually used to *code* each sample, not the number of bits used to *store* each sample, and may hence be different from what the `SampleFormat` would imply.
-   Figuring out which bytes are significant and which aren't is left as an exercise for the reader.
+   Note that this is the number of bits used to *store* each sample, which is always what the `SampleFormat` implies.
+   It is not the number of bits used to *code* each sample: for example, 24-bit audio decoded to `FFMS_FMT_S32` reports 32.
  - `int Channels` - The number of audio channels.
  - `int64_t ChannelLayout` - The channel layout of the audio stream.
    Constructed by binary OR'ing the relevant integers from `FFMS_AudioChannel` together, which means that if the audio has the channel `FFMS_CH_EXAMPLE`, the operation `(ChannelOrder & FFMS_CH_EXAMPLE)` will evaluate to true.
