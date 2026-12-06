@@ -21,6 +21,7 @@
 #include "vapoursource4.h"
 #include "VSHelper4.h"
 #include "../core/utils.h"
+#include "../core/audiosource.h"
 
 #include <algorithm>
 #include <cmath>
@@ -433,10 +434,12 @@ VSAudioSource4::VSAudioSource4(const char *SourceFile, int Track, FFMS_Index *In
         sampleType = stInteger;
         bitsPerSample = 16;
         break;
-    case FFMS_FMT_S32:
+    case FFMS_FMT_S32: {
         sampleType = stInteger;
-        bitsPerSample = 32;
+        const int Valid = A->GetValidBitsPerSample();
+        bitsPerSample = (Valid > 16 && Valid < 32) ? Valid : 32;
         break;
+    }
     case FFMS_FMT_FLT:
         sampleType = stFloat;
         bitsPerSample = 32;

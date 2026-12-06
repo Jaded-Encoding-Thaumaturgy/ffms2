@@ -77,6 +77,9 @@ struct FFMS_AudioSource {
     CacheIterator CacheNoDelete;
     // bytes per sample * number of channels, *after* resampling if applicable
     size_t BytesPerSample = 0;
+    // significant bits per sample as reported by the decoder (bits_per_raw_sample),
+    // equal to AP.BitsPerSample when unknown or not meaningful
+    int ValidBitsPerSample = 0;
 
     bool NeedsResample = false;
 
@@ -139,6 +142,7 @@ public:
     ~FFMS_AudioSource();
     FFMS_Track *GetTrack() { return &Frames; }
     const FFMS_AudioProperties& GetAudioProperties() const { return AP; }
+    int GetValidBitsPerSample() const { return ValidBitsPerSample; }
     void GetAudio(void *Buf, int64_t Start, int64_t Count);
 
     std::unique_ptr<FFMS_ResampleOptions> CreateResampleOptions() const;

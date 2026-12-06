@@ -119,6 +119,12 @@ void FFMS_AudioSource::Init(const FFMS_Index &Index, int DelayMode) {
         throw FFMS_Exception(FFMS_ERROR_DECODING, FFMS_ERROR_CODEC,
             "Codec returned zero size audio");
 
+    ValidBitsPerSample = AP.BitsPerSample;
+    const int RawBits = CodecContext->bits_per_raw_sample;
+    if ((AP.SampleFormat == FFMS_FMT_U8 || AP.SampleFormat == FFMS_FMT_S16 || AP.SampleFormat == FFMS_FMT_S32)
+        && RawBits > 0 && RawBits < AP.BitsPerSample)
+        ValidBitsPerSample = RawBits;
+
     auto opt = CreateResampleOptions();
     SetOutputFormat(*opt);
 

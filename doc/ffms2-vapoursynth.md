@@ -201,6 +201,9 @@ ffms2.AudioSource(string source[, int track = -1, bint cache = True,
 ```
 Opens the specified audio track in the given source file and outputs it as an audio clip.
 
+For integer audio that is decoded into 32-bit samples, the clip reports the number of significant bits given by the decoder, not the container size.
+For example, 24-bit LPCM, FLAC or TrueHD gives a 24-bit clip.
+
 #### Arguments
 
 ##### string source
