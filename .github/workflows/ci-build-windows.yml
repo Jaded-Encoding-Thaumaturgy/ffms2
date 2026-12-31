@@ -30,7 +30,7 @@ jobs:
         uses: ./.github/actions/setup-vcpkg
         with:
           triplet: ${{ env.VCPKG_TRIPLET }}
-          commit: "2026.10.16" # renovate: datasource=github-tags depName=microsoft/vcpkg currentValue=2026.10.16 versioning=loose
+          commit: "a602f2aac26f11ab0dad19d1f0e506d6fdfcaaa1" # renovate: datasource=github-tags depName=microsoft/vcpkg currentValue=a602f2aac26f11ab0dad19d1f0e506d6fdfcaaa1 versioning=loose
 
       - name: Configure pkg-config
         shell: pwsh
