@@ -14,7 +14,7 @@ jobs:
             os: macos-26-intel
             vcpkg_triplet: x64-osx-release
           - name: macOS arm64
-            os: macos-26
+            os: xcode-27
             vcpkg_triplet: arm64-osx-release
 
     name: Build wheel ${{ matrix.name }}
